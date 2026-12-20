@@ -1,0 +1,51 @@
+{
+  "timestamp_utc": "2026-12-20T19:54:24.956939+00:00",
+  "python_version": "3.14.8 (main, Oct  2 2026, 10:23:31) [GCC 16.2.1 20260810]",
+  "platform": "Linux-7.2.15-1-omarchy-x86_64-with-glibc2.44",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.10.0",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2"
+  },
+  "random_seed": 42,
+  "cv_splits": 5,
+  "selection_metric": "f1_macro",
+  "tfidf_params": {
+    "lowercase": true,
+    "strip_accents": "unicode",
+    "sublinear_tf": true,
+    "ngram_range": [
+      1,
+      2
+    ],
+    "min_df": 2,
+    "max_features": 50000
+  },
+  "param_grids": {
+    "MultinomialNB": {
+      "clf__alpha": [
+        0.1,
+        0.5,
+        1.0
+      ]
+    },
+    "LogisticRegression": {
+      "clf__C": [
+        0.5,
+        1.0,
+        2.0,
+        4.0
+      ]
+    },
+    "LinearSVC": {
+      "clf__C": [
+        0.1,
+        0.25,
+        0.5,
+        1.0
+      ]
+    }
+  }
+}

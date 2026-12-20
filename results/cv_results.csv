@@ -1,0 +1,23 @@
+condition,model,params,mean_cv_f1_macro,std_cv_f1_macro,rank
+title,MultinomialNB,"{""clf__alpha"": 0.1}",0.86095,0.001497,3
+title,MultinomialNB,"{""clf__alpha"": 0.5}",0.862708,0.000948,1
+title,MultinomialNB,"{""clf__alpha"": 1.0}",0.861496,0.000991,2
+title,LogisticRegression,"{""clf__C"": 0.5}",0.863219,0.001766,4
+title,LogisticRegression,"{""clf__C"": 1.0}",0.869761,0.001768,3
+title,LogisticRegression,"{""clf__C"": 2.0}",0.872757,0.001153,1
+title,LogisticRegression,"{""clf__C"": 4.0}",0.872673,0.001483,2
+title,LinearSVC,"{""clf__C"": 0.1}",0.870574,0.001468,4
+title,LinearSVC,"{""clf__C"": 0.25}",0.876875,0.001422,1
+title,LinearSVC,"{""clf__C"": 0.5}",0.876706,0.001469,2
+title,LinearSVC,"{""clf__C"": 1.0}",0.873396,0.001643,3
+full_text,MultinomialNB,"{""clf__alpha"": 0.1}",0.904854,0.00226,1
+full_text,MultinomialNB,"{""clf__alpha"": 0.5}",0.903348,0.002183,2
+full_text,MultinomialNB,"{""clf__alpha"": 1.0}",0.902318,0.002339,3
+full_text,LogisticRegression,"{""clf__C"": 0.5}",0.914263,0.001439,4
+full_text,LogisticRegression,"{""clf__C"": 1.0}",0.917982,0.001027,3
+full_text,LogisticRegression,"{""clf__C"": 2.0}",0.920016,0.001087,1
+full_text,LogisticRegression,"{""clf__C"": 4.0}",0.91929,0.001295,2
+full_text,LinearSVC,"{""clf__C"": 0.1}",0.918927,0.001349,4
+full_text,LinearSVC,"{""clf__C"": 0.25}",0.922307,0.000822,2
+full_text,LinearSVC,"{""clf__C"": 0.5}",0.922437,0.001233,1
+full_text,LinearSVC,"{""clf__C"": 1.0}",0.9196,0.001555,3

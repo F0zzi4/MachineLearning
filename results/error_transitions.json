@@ -1,0 +1,8 @@
+{
+  "best_model_for_error_analysis": "LinearSVC",
+  "both_correct": 6574,
+  "fixed_by_full_text": 457,
+  "regressed_by_full_text": 150,
+  "both_wrong": 419,
+  "total_test": 7600
+}

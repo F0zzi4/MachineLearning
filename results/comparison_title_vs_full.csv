@@ -1,0 +1,4 @@
+model,title_accuracy,full_text_accuracy,delta_accuracy,title_f1_macro,full_text_f1_macro,delta_f1_macro,title_best_params,full_text_best_params
+MultinomialNB,0.861316,0.901184,0.039868,0.86082,0.900882,0.040062,"{""clf__alpha"": 0.5}","{""clf__alpha"": 0.1}"
+LogisticRegression,0.878947,0.921711,0.042764,0.878637,0.921602,0.042965,"{""clf__C"": 2.0}","{""clf__C"": 2.0}"
+LinearSVC,0.884737,0.925132,0.040395,0.884383,0.924971,0.040588,"{""clf__C"": 0.25}","{""clf__C"": 0.5}"

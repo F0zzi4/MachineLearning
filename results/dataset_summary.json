@@ -1,0 +1,99 @@
+{
+  "files": {
+    "train_csv": "/home/fozzi/Projects/Univr/MachineLearning/data/raw/train.csv",
+    "train_bytes": 29470338,
+    "test_csv": "/home/fozzi/Projects/Univr/MachineLearning/data/raw/test.csv",
+    "test_bytes": 1857427
+  },
+  "shape": {
+    "train_rows": 120000,
+    "test_rows": 7600,
+    "columns": [
+      "class_index",
+      "title",
+      "description"
+    ]
+  },
+  "classes": {
+    "1": {
+      "name": "World",
+      "train_count": 30000,
+      "test_count": 1900
+    },
+    "2": {
+      "name": "Sports",
+      "train_count": 30000,
+      "test_count": 1900
+    },
+    "3": {
+      "name": "Business",
+      "train_count": 30000,
+      "test_count": 1900
+    },
+    "4": {
+      "name": "Sci/Tech",
+      "train_count": 30000,
+      "test_count": 1900
+    }
+  },
+  "missing_or_empty": {
+    "train_empty_title": 0,
+    "train_empty_description": 0,
+    "test_empty_title": 0,
+    "test_empty_description": 0
+  },
+  "duplicates": {
+    "train_duplicate_full_text": 83,
+    "train_duplicate_title": 5655,
+    "test_duplicate_full_text": 0,
+    "test_duplicate_title": 31,
+    "train_test_overlap_unique_full_text": 4,
+    "train_test_overlap_unique_title": 664
+  },
+  "formatting_artifacts_raw": {
+    "train_html_entities_in_raw": 5243,
+    "train_backslash_in_raw": 13146
+  },
+  "lengths": {
+    "train_title": {
+      "words_min": 1,
+      "words_median": 7.0,
+      "words_mean": 6.79,
+      "words_p95": 10.0,
+      "words_max": 19,
+      "chars_mean": 41.76
+    },
+    "train_description": {
+      "words_min": 3,
+      "words_median": 31.0,
+      "words_mean": 31.18,
+      "words_p95": 45.0,
+      "words_max": 173,
+      "chars_mean": 192.38
+    },
+    "train_full_text": {
+      "words_min": 8,
+      "words_median": 37.0,
+      "words_mean": 37.97,
+      "words_p95": 53.0,
+      "words_max": 177,
+      "chars_mean": 235.15
+    },
+    "test_title": {
+      "words_min": 1,
+      "words_median": 7.0,
+      "words_mean": 6.76,
+      "words_p95": 11.0,
+      "words_max": 17,
+      "chars_mean": 41.61
+    },
+    "test_full_text": {
+      "words_min": 11,
+      "words_median": 37.0,
+      "words_mean": 37.84,
+      "words_p95": 52.0,
+      "words_max": 137,
+      "chars_mean": 234.05
+    }
+  }
+}

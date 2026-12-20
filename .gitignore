@@ -1,0 +1,16 @@
+# Virtual environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Raw dataset files (do not commit large/restricted data)
+data/raw/*.csv
+data/raw/*.zip
+data/raw/*.tar.gz
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
