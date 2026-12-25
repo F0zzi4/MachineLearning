@@ -1,7 +1,7 @@
 condition,model,best_params,vocab_size,cv_f1_macro_mean,test_accuracy,test_precision_macro,test_recall_macro,test_f1_macro,fit_tune_seconds
-title,MultinomialNB,"{""clf__alpha"": 0.5}",50000,0.862708,0.861316,0.860726,0.861316,0.86082,5.0
-title,LogisticRegression,"{""clf__C"": 2.0}",50000,0.872757,0.878947,0.87865,0.878947,0.878637,67.27
-title,LinearSVC,"{""clf__C"": 0.25}",50000,0.876875,0.884737,0.88449,0.884737,0.884383,10.16
-full_text,MultinomialNB,"{""clf__alpha"": 0.1}",50000,0.904854,0.901184,0.901062,0.901184,0.900882,15.56
-full_text,LogisticRegression,"{""clf__C"": 2.0}",50000,0.920016,0.921711,0.921625,0.921711,0.921602,60.74
-full_text,LinearSVC,"{""clf__C"": 0.5}",50000,0.922437,0.925132,0.925023,0.925132,0.924971,29.59
+title,LinearSVC,"{""clf__C"": 0.25}",50000,0.876875,0.884737,0.88449,0.884737,0.884383,2.58
+title,LogisticRegression,"{""clf__C"": 2.0}",50000,0.872757,0.878947,0.87865,0.878947,0.878637,35.69
+title,MultinomialNB,"{""clf__alpha"": 0.5}",50000,0.862708,0.861316,0.860726,0.861316,0.86082,1.32
+full_text,LinearSVC,"{""clf__C"": 0.5}",50000,0.922437,0.925132,0.925023,0.925132,0.924971,9.6
+full_text,LogisticRegression,"{""clf__C"": 2.0}",50000,0.920016,0.921711,0.921625,0.921711,0.921602,33.41
+full_text,MultinomialNB,"{""clf__alpha"": 0.1}",50000,0.904854,0.901184,0.901062,0.901184,0.900882,6.59

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AG News — Classificazione Articoli per Argomento</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <div>
+        <span class="eyebrow">Progetto Universitario di Machine Learning</span>
+        <h1>Classificazione automatica di articoli di giornale</h1>
+        <p class="subtitle">
+          Confronto sperimentale: <strong>solo titolo</strong> vs <strong>testo completo</strong> (titolo + descrizione) su <strong>AG News</strong>.
+        </p>
+      </div>
+      <div class="status-pills" id="statusPills">
+        <span class="pill" id="pillDeps">Dipendenze: controllo...</span>
+        <span class="pill" id="pillData">Dataset: controllo...</span>
+        <span class="pill" id="pillModels">Modelli: controllo...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Banner di stato / buffering -->
+    <section class="card job-card hidden" id="jobBanner" aria-live="polite">
+      <div class="job-header">
+        <div class="job-title-wrap">
+          <span class="spinner" id="jobSpinner" aria-hidden="true"></span>
+          <span class="job-status-icon hidden" id="jobIcon">✓</span>
+          <div>
+            <h2 id="jobTitle">Operazione in corso...</h2>
+            <p id="jobStep" class="muted">Attendere...</p>
+          </div>
+        </div>
+        <span class="job-pct" id="jobPct">0%</span>
+      </div>
+      <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <details class="log-details">
+        <summary>Mostra log esecuzione</summary>
+        <pre id="jobLogs"></pre>
+      </details>
+    </section>
+
+    <!-- Step 1: Preparazione & Allenamento -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>1. Dataset e allenamento modelli</h2>
+          <p class="muted">
+            Al primo avvio i dati AG News (120.000 train / 7.600 test) vengono scaricati automaticamente. Scegli la modalità di addestramento e premi <strong>Allena modelli</strong>.
+          </p>
+        </div>
+      </div>
+
+      <div class="controls-row">
+        <div class="mode-group" role="radiogroup" aria-label="Modalità di allenamento">
+          <label class="radio-card">
+            <input type="radio" name="trainMode" value="fast" checked>
+            <span>
+              <strong>Veloce (Demo)</strong>
+              <small>~1–1,5 min · iperparametri migliori da CV</small>
+            </span>
+          </label>
+          <label class="radio-card">
+            <input type="radio" name="trainMode" value="full">
+            <span>
+              <strong>Completa (GridSearchCV 5-fold)</strong>
+              <small>~3 min · ri-esegue tuning e grafici</small>
+            </span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" id="btnDownload">Scarica / verifica dati</button>
+          <button type="button" class="btn btn-primary" id="btnTrain">Allena modelli</button>
+        </div>
+      </div>
+
+      <div class="packages-bar" id="packagesBar"></div>
+    </section>
+
+    <!-- Step 2: Classificazione nuovo articolo -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>2. Prova su un nuovo articolo</h2>
+          <p class="muted">
+            Inserisci un titolo (in inglese, lingua di AG News) e opzionalmente una descrizione per confrontare subito la predizione tra <strong>solo titolo</strong> e <strong>testo completo</strong>.
+          </p>
+        </div>
+        <div class="model-picker">
+          <label for="predictModel">Modello:</label>
+          <select id="predictModel">
+            <option value="LinearSVC" selected>LinearSVC (migliore)</option>
+            <option value="LogisticRegression">LogisticRegression</option>
+            <option value="MultinomialNB">MultinomialNB (baseline)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="examples-row">
+        <span class="muted">Esempi rapidi:</span>
+        <button type="button" class="chip" data-example="world">World</button>
+        <button type="button" class="chip" data-example="sports">Sports</button>
+        <button type="button" class="chip" data-example="business">Business</button>
+        <button type="button" class="chip" data-example="scitech">Sci/Tech</button>
+        <button type="button" class="chip chip-accent" data-example="ambiguous">Titolo ambiguo (Business vs Sci/Tech)</button>
+      </div>
+
+      <form id="predictForm" class="predict-form">
+        <div class="field">
+          <label for="inputTitle">Titolo dell'articolo <span class="req">*</span></label>
+          <input type="text" id="inputTitle" placeholder="Es. Apple unveils new chip as quarterly revenue beats estimates" required>
+        </div>
+        <div class="field">
+          <label for="inputDesc">Descrizione / testo (opzionale)</label>
+          <textarea id="inputDesc" rows="3" placeholder="Inserisci la descrizione per vedere se e come cambia la categoria predetta..."></textarea>
+        </div>
+        <div class="form-footer">
+          <button type="submit" class="btn btn-primary" id="btnPredict">Classifica articolo</button>
+          <span class="muted" id="predictHint"></span>
+        </div>
+      </form>
+
+      <div id="predictError" class="alert alert-error hidden" role="alert"></div>
+
+      <div id="predictOutput" class="predict-output hidden">
+        <div class="diff-banner hidden" id="diffBanner"></div>
+        <div class="prediction-grid" id="predictionGrid"></div>
+      </div>
+    </section>
+
+    <!-- Step 3: Risultati e grafici -->
+    <section class="card">
+      <div class="section-head">
+        <div>
+          <h2>3. Metriche e grafici sperimentali</h2>
+          <p class="muted">Risultati reali calcolati sul test set ufficiale AG News (n = 7.600, 1.900 articoli per classe).</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="metricsTable">
+          <thead>
+            <tr>
+              <th>Modello</th>
+              <th>Acc. (Titolo)</th>
+              <th>F1 Macro (Titolo)</th>
+              <th>Acc. (Testo completo)</th>
+              <th>F1 Macro (Testo completo)</th>
+              <th>Δ F1 Macro</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td colspan="6" class="muted center">Nessun risultato disponibile. Esegui l'allenamento.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="figure-tabs" id="figureTabs"></div>
+      <div class="figure-viewer" id="figureViewer">
+        <p class="muted center">I grafici compariranno qui non appena disponibili.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <span>AG News Topic Classification · Dati e modelli gestiti localmente · Nessun invio esterno</span>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
